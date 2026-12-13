@@ -29,7 +29,7 @@ export function Section({
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-secondary-foreground">
+    <span className="inline-flex items-center rounded-full border border-lilac/30 bg-plum/30 px-3 py-1 text-xs font-medium text-lilac">
       {children}
     </span>
   );

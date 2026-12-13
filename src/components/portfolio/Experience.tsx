@@ -11,7 +11,7 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
       {entries.map((e) => (
         <li key={e.org} className="relative">
           <span className="absolute top-7 -left-[31px] size-2.5 rounded-full bg-gradient-primary ring-4 ring-background" />
-          <article className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40">
+          <article className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary-glow/50">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <h3 className="text-lg font-semibold">{e.title}</h3>
@@ -20,7 +20,7 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
                   <MapPin className="size-3.5" /> {e.place}
                 </p>
               </div>
-              <span className="shrink-0 self-start rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary-glow">
+              <span className="shrink-0 self-start rounded-full border border-violet/70 bg-violet/25 px-3 py-1 font-mono text-xs text-primary-glow">
                 {e.period}
               </span>
             </div>

@@ -44,7 +44,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl gap-14 px-5 pt-16 pb-14 md:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-primary-glow">
+          <span className="inline-flex items-center gap-2 rounded-full border border-violet/70 bg-violet/25 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-primary-glow">
             <span className="size-1.5 rounded-full bg-success" />
             IT PROTEGE &amp; CYBERSECURITY / INFRASTRUCTURE
           </span>
@@ -103,7 +103,7 @@ export function Hero() {
               <div
                 role="img"
                 aria-label="Profile photo placeholder"
-                className="grid aspect-[4/5] w-full place-items-center rounded-xl bg-linear-to-br from-primary/30 to-secondary"
+                className="grid aspect-[4/5] w-full place-items-center rounded-xl bg-linear-to-br from-plum/60 to-violet/40"
               >
                 <User className="size-10 text-primary-glow" />
               </div>

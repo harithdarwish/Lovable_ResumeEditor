@@ -51,7 +51,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 md:p-12">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-linear-to-br from-plum/30 to-card p-6 md:p-12">
         <div className="glow-orb pointer-events-none absolute -top-32 -right-24 size-96 opacity-50" />
         <div className="relative grid gap-12 lg:grid-cols-2">
           <div className="min-w-0">
@@ -68,7 +68,7 @@ export function Contact() {
                   key={label}
                   className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl border border-border bg-surface p-4"
                 >
-                  <span className="grid size-10 place-items-center rounded-lg bg-primary/15 text-primary-glow">
+                  <span className="grid size-10 place-items-center rounded-lg bg-violet/25 text-primary-glow">
                     <Icon className="size-4" />
                   </span>
                   <div className="min-w-0">

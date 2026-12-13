@@ -73,6 +73,9 @@
   --color-primary-glow: var(--primary-glow);
   --color-surface: var(--surface);
   --color-success: var(--success);
+  --color-plum: var(--plum);
+  --color-violet: var(--violet);
+  --color-lilac: var(--lilac);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -81,45 +84,53 @@
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
-  --background: oklch(0.135 0.03 285);
-  --foreground: oklch(0.97 0.008 285);
-  --surface: oklch(0.165 0.034 285);
-  --card: oklch(0.175 0.036 285);
-  --card-foreground: oklch(0.97 0.008 285);
-  --popover: oklch(0.175 0.036 285);
-  --popover-foreground: oklch(0.97 0.008 285);
-  --primary: oklch(0.62 0.21 292);
-  --primary-glow: oklch(0.76 0.15 305);
-  --primary-foreground: oklch(0.99 0.004 285);
-  --secondary: oklch(0.23 0.045 285);
-  --secondary-foreground: oklch(0.97 0.008 285);
-  --muted: oklch(0.21 0.04 285);
-  --muted-foreground: oklch(0.73 0.03 285);
-  --accent: oklch(0.25 0.06 290);
-  --accent-foreground: oklch(0.97 0.008 285);
-  --destructive: oklch(0.68 0.2 22);
-  --destructive-foreground: oklch(0.99 0.004 285);
-  --success: oklch(0.8 0.16 160);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.7 0.17 295);
-  --chart-1: oklch(0.62 0.21 292);
-  --chart-2: oklch(0.76 0.15 305);
-  --chart-3: oklch(0.8 0.16 160);
-  --chart-4: oklch(0.82 0.15 85);
-  --chart-5: oklch(0.7 0.17 230);
-  --sidebar: oklch(0.165 0.034 285);
-  --sidebar-foreground: oklch(0.97 0.008 285);
-  --sidebar-primary: oklch(0.62 0.21 292);
-  --sidebar-primary-foreground: oklch(0.99 0.004 285);
-  --sidebar-accent: oklch(0.25 0.06 290);
-  --sidebar-accent-foreground: oklch(0.97 0.008 285);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.7 0.17 295);
 
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --shadow-glow: 0 12px 40px -12px color-mix(in oklab, var(--primary) 65%, transparent);
-  --shadow-card: 0 24px 60px -30px color-mix(in oklab, var(--primary) 45%, transparent);
+  /* Brand palette (exact values chosen by the owner) */
+  --plum: oklch(0.358 0.1646 328.36); /* #660066 */
+  --violet: oklch(0.4695 0.1919 299.38); /* #6d33b4 */
+  --lavender: oklch(0.704 0.1817 299.28); /* #b181ff */
+  --orchid: oklch(0.7058 0.2469 321.84); /* #e35bf9 */
+  --lilac: oklch(0.7606 0.1498 317.6); /* #d891ef */
+
+  --background: oklch(0.1273 0.0213 309); /* #09050d */
+  --foreground: oklch(0.9637 0.0163 313.62);
+  --surface: oklch(0.157 0.0328 315.93);
+  --card: oklch(0.1737 0.0405 316.04);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.1737 0.0405 316.04);
+  --popover-foreground: var(--foreground);
+  --primary: var(--orchid);
+  --primary-glow: var(--lavender);
+  --primary-foreground: var(--background);
+  --secondary: var(--violet);
+  --secondary-foreground: oklch(0.99 0.004 313);
+  --muted: oklch(0.2134 0.0538 317.63);
+  --muted-foreground: oklch(0.8062 0.0455 310.6);
+  --accent: var(--plum);
+  --accent-foreground: oklch(0.99 0.004 313);
+  --destructive: oklch(0.72 0.19 15);
+  --destructive-foreground: oklch(0.99 0.004 313);
+  --success: var(--lilac);
+  --border: color-mix(in oklab, var(--violet) 45%, transparent);
+  --input: color-mix(in oklab, var(--violet) 75%, transparent);
+  --ring: var(--lavender);
+  --chart-1: var(--orchid);
+  --chart-2: var(--lavender);
+  --chart-3: var(--lilac);
+  --chart-4: var(--orchid);
+  --chart-5: var(--violet);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--orchid);
+  --sidebar-primary-foreground: var(--background);
+  --sidebar-accent: var(--plum);
+  --sidebar-accent-foreground: oklch(0.99 0.004 313);
+  --sidebar-border: color-mix(in oklab, var(--violet) 45%, transparent);
+  --sidebar-ring: var(--lavender);
+
+  --gradient-primary: linear-gradient(135deg, var(--orchid), var(--lilac));
+  --shadow-glow: 0 10px 32px -14px color-mix(in oklab, var(--orchid) 55%, transparent);
+  --shadow-card: 0 24px 60px -30px color-mix(in oklab, var(--violet) 55%, transparent);
 }
 
 @layer base {
@@ -174,7 +185,7 @@
 }
 
 @utility glow-orb {
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 55%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--violet) 50%, transparent), transparent);
   filter: blur(40px);
 }
 

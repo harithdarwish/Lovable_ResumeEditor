@@ -14,7 +14,7 @@ export function Skills() {
           const Icon = icons[i] ?? ShieldCheck;
           return (
             <div key={g.title} className="rounded-2xl border border-border bg-card p-6">
-              <span className="grid size-10 place-items-center rounded-xl bg-primary/15 text-primary-glow">
+              <span className="grid size-10 place-items-center rounded-xl bg-violet/25 text-primary-glow">
                 <Icon className="size-5" />
               </span>
               <h3 className="mt-4 text-lg font-semibold">{g.title}</h3>

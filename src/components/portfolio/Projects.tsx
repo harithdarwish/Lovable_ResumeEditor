@@ -14,7 +14,7 @@ import { Section, Tag } from "./Section";
 
 function Visual({ kind }: { kind: Project["visual"] }) {
   const frame =
-    "relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-border bg-linear-to-br from-primary/25 via-surface to-surface";
+    "relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-border bg-linear-to-br from-plum/45 via-surface to-surface";
   if (kind === "report") {
     return (
       <div className={frame} aria-hidden="true">
@@ -26,7 +26,7 @@ function Visual({ kind }: { kind: Project["visual"] }) {
           ].map(([l, w, c]) => (
             <div key={l} className="flex items-center gap-3">
               <span className="w-20 font-mono text-[10px] text-muted-foreground">{l}</span>
-              <span className="h-2 flex-1 rounded-full bg-secondary">
+              <span className="h-2 flex-1 rounded-full bg-muted">
                 <span className={`block h-2 rounded-full ${w} ${c}`} />
               </span>
             </div>
@@ -98,7 +98,7 @@ export function Projects() {
             key={p.id}
             type="button"
             onClick={() => setActive(p)}
-            className="group cursor-pointer rounded-2xl border border-border bg-card p-4 text-left transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+            className="group cursor-pointer rounded-2xl border border-border bg-card p-4 text-left transition-all hover:-translate-y-1 hover:border-primary-glow/50 hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
           >
             <Visual kind={p.visual} />
             <div className="px-2 pt-5 pb-2">
