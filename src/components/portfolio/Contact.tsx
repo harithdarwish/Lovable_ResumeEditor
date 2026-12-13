@@ -16,6 +16,7 @@ import { LogoMark } from "./SiteHeader";
 export function Contact() {
   const send = useServerFn(submitContact);
   const [error, setError] = useState<string | null>(null);
+  const [mailtoLink, setMailtoLink] = useState<string | null>(null);
   const mutation = useMutation({
     mutationFn: send,
     onSuccess: (res) => {
@@ -24,6 +25,7 @@ export function Contact() {
     onError: () => setError("Your message could not be sent. Please try again."),
   });
   const sent = mutation.isSuccess && mutation.data.ok;
+  const mailtoOpened = mailtoLink !== null;
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -39,6 +41,19 @@ export function Contact() {
       setError(parsed.error.issues[0]?.message ?? "Please check the form.");
       return;
     }
+
+    if (!import.meta.env.DEV) {
+      if (parsed.data.trap) return;
+      const subject = encodeURIComponent(`Portfolio message from ${parsed.data.name}`);
+      const body = encodeURIComponent(
+        `${parsed.data.message}\n\nFrom: ${parsed.data.name} <${parsed.data.email}>`,
+      );
+      const href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setMailtoLink(href);
+      window.location.href = href;
+      return;
+    }
+
     mutation.mutate({ data: parsed.data });
   }
 
@@ -54,7 +69,9 @@ export function Contact() {
         <div className="glow-orb pointer-events-none absolute -top-32 -right-24 size-96 opacity-50" />
         <div className="relative grid gap-12 lg:grid-cols-2">
           <div className="min-w-0">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-glow">Contact</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-glow">
+              Contact
+            </p>
             <h2 className="mt-3 text-3xl font-semibold text-balance md:text-4xl">
               Have a role or project in mind?
             </h2>
@@ -76,7 +93,9 @@ export function Contact() {
                       <a
                         href={href}
                         className="block truncate text-sm font-medium hover:text-primary-glow"
-                        {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                        {...(href.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
                       >
                         {value}
                       </a>
@@ -90,15 +109,34 @@ export function Contact() {
           </div>
 
           <div className="min-w-0 rounded-2xl border border-border bg-surface p-6">
-            {sent ? (
-              <div role="status" className="flex h-full flex-col items-center justify-center py-12 text-center">
+            {sent || mailtoOpened ? (
+              <div
+                role="status"
+                className="flex h-full flex-col items-center justify-center py-12 text-center"
+              >
                 <CircleCheck className="size-12 text-success" />
-                <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
+                <h3 className="mt-4 text-xl font-semibold">
+                  {sent ? "Message sent" : "Email draft ready"}
+                </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Thanks for reaching out — your message has been received.
+                  {sent
+                    ? "Thanks for reaching out — your message has been received."
+                    : "Your email app should open with the message ready. If it didn't, use the button below."}
                 </p>
-                <Button variant="outline" className="mt-6" onClick={() => mutation.reset()}>
-                  Send another message
+                {mailtoOpened && mailtoLink ? (
+                  <Button asChild className="mt-6 bg-gradient-primary shadow-glow hover:opacity-90">
+                    <a href={mailtoLink}>Open email app</a>
+                  </Button>
+                ) : null}
+                <Button
+                  variant="outline"
+                  className={mailtoOpened ? "mt-2" : "mt-6"}
+                  onClick={() => {
+                    setMailtoLink(null);
+                    mutation.reset();
+                  }}
+                >
+                  {sent ? "Send another message" : "Write another message"}
                 </Button>
               </div>
             ) : (
@@ -109,7 +147,14 @@ export function Contact() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required />
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>

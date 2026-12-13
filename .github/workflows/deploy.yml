@@ -33,20 +33,13 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Prepare Pages artifact
-        id: prepare
+      - name: Verify build and add SPA fallback
         run: |
-          if [ -f dist/index.html ]; then
-            OUT=dist
-          elif [ -f .output/public/index.html ]; then
-            OUT=.output/public
-          else
-            echo "::error::No index.html was produced. This app currently builds as an SSR/Nitro bundle (.output/public), not a static site, so GitHub Pages cannot serve it. Add a static/SPA build target (with the correct base path) before deploying."
+          if [ ! -f dist/index.html ]; then
+            echo "::error::Build did not produce dist/index.html"
             exit 1
           fi
-
-          cp "$OUT/index.html" "$OUT/404.html"
-          echo "dir=$OUT" >> "$GITHUB_OUTPUT"
+          cp dist/index.html dist/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -54,7 +47,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ steps.prepare.outputs.dir }}
+          path: dist
 
   deploy:
     needs: build
