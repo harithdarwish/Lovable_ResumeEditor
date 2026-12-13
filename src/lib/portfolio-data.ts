@@ -49,6 +49,10 @@ export const stats = [
 
 export type TimelineEntry = {
   org: string;
+  // Initials shown in the logo tile until logoUrl is set.
+  mark: string;
+  // Logo or photo asset URL; omit to show the initials tile.
+  logoUrl?: string;
   place: string;
   title: string;
   period: string;
@@ -58,6 +62,7 @@ export type TimelineEntry = {
 export const work: TimelineEntry[] = [
   {
     org: "Kridentia Tech Sdn. Bhd.",
+    mark: "KT",
     place: "Cyberjaya",
     title: "IT Protege",
     period: "June 2026 – Present",
@@ -69,6 +74,7 @@ export const work: TimelineEntry[] = [
   },
   {
     org: "Nexagate Sdn. Bhd.",
+    mark: "NX",
     place: "KL Eco City",
     title: "SOC Trainee",
     period: "Nov 2025 – Apr 2026",
@@ -80,6 +86,7 @@ export const work: TimelineEntry[] = [
   },
   {
     org: "Sime Motors Auto Bavaria Retail",
+    mark: "SM",
     place: "Ara Damansara",
     title: "Digitalisation Intern",
     period: "Mar 2025 – Sept 2025",
@@ -91,6 +98,7 @@ export const work: TimelineEntry[] = [
   },
   {
     org: "Le Meridien Hotel",
+    mark: "LM",
     place: "Putrajaya",
     title: "Banquet Part-Time",
     period: "Oct 2022 – Oct 2024",
@@ -105,6 +113,7 @@ export const work: TimelineEntry[] = [
 export const education: TimelineEntry[] = [
   {
     org: "International Islamic University Malaysia",
+    mark: "IIUM",
     place: "Gombak",
     title: "B.IT — Specialization in Information Assurance & Security",
     period: "Oct 2020 – Sept 2025",
@@ -115,6 +124,7 @@ export const education: TimelineEntry[] = [
   },
   {
     org: "SMK Sains Selangor",
+    mark: "SS",
     place: "Cheras",
     title: "Pure Science",
     period: "Jan 2018 – Dec 2019",
