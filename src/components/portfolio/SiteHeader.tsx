@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Github, Linkedin, Menu, NotebookText, X } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { navLinks } from "@/lib/portfolio-data";
+import { navLinks, socials } from "@/lib/portfolio-data";
 
-import { DownloadCvButton } from "./DownloadCvButton";
+const socialIcons = { GitHub: Github, LinkedIn: Linkedin, Notion: NotebookText } as const;
 
 export function LogoMark() {
   return (
@@ -39,13 +39,34 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <DownloadCvButton size="default" variant="ghost" className="hidden md:inline-flex" />
-          <Button asChild className="bg-gradient-primary shadow-glow hover:opacity-90">
-            <Link to="/" hash="contact">
-              Hire Me
-            </Link>
-          </Button>
+        <div className="flex shrink-0 items-center gap-1">
+          {socials.map(({ label, href }) => {
+            const Icon = socialIcons[label];
+            return href ? (
+              <Button
+                key={label}
+                asChild
+                variant="ghost"
+                size="icon"
+                className="text-primary-glow hover:text-foreground"
+              >
+                <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+                  <Icon />
+                </a>
+              </Button>
+            ) : (
+              <Button
+                key={label}
+                variant="ghost"
+                size="icon"
+                disabled
+                aria-label={label}
+                title={`${label} link coming soon`}
+              >
+                <Icon />
+              </Button>
+            );
+          })}
           <Button
             variant="ghost"
             size="icon"

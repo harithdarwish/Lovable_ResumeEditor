@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CircleCheck, Mail, MapPin, NotebookText, Phone, Send } from "lucide-react";
+import { CircleCheck, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,6 @@ export function Contact() {
     { icon: MapPin, label: "Location", value: profile.location },
     { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
-    { icon: NotebookText, label: "Notes / Portfolio", value: profile.notes, href: profile.notesHref },
   ];
 
   return (
@@ -145,14 +144,11 @@ export function Contact() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-6xl items-center justify-center px-5 py-8 text-sm text-muted-foreground">
         <div className="flex items-center gap-3">
           <LogoMark />
           <span>© {new Date().getFullYear()} Harith Darwish. All rights reserved.</span>
         </div>
-        <p className="max-w-md md:text-right">
-          Reference available upon request: {profile.reference}
-        </p>
       </div>
     </footer>
   );

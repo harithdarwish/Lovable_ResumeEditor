@@ -13,6 +13,13 @@ export const profile = {
   reference: "Zaid Raman, System Administrator, Kridentia Tech Sdn. Bhd.",
 } as const;
 
+// href null = address not provided yet; the icon shows but is not clickable.
+export const socials: { label: "GitHub" | "LinkedIn" | "Notion"; href: string | null }[] = [
+  { label: "GitHub", href: null },
+  { label: "LinkedIn", href: null },
+  { label: "Notion", href: profile.notesHref },
+];
+
 export const navLinks = [
   { label: "Home", hash: "home" },
   { label: "About", hash: "about" },
