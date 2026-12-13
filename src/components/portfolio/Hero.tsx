@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { coreTools, photoUrl, profile } from "@/lib/portfolio-data";
 
 import { DownloadCvButton } from "./DownloadCvButton";
+import profilePic from "../../assets/Profile_picture.jpg";
 
 const toolIcons: Record<string, LucideIcon> = {
   Linux: Terminal,
@@ -99,6 +100,14 @@ export function Hero() {
                 fetchPriority="high"
                 className="aspect-[4/5] w-full rounded-xl object-cover"
               />
+            ) : profilePic ? (
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-linear-to-br from-plum/60 to-violet/40">
+                <img
+                  src={profilePic}
+                  alt="Harith Darwish"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
             ) : (
               <div
                 role="img"
