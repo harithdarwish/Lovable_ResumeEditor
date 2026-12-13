@@ -16,7 +16,7 @@ export const profile = {
 // href null = address not provided yet; the icon shows but is not clickable.
 export const socials: { label: "GitHub" | "LinkedIn" | "Notion"; href: string | null }[] = [
   { label: "GitHub", href: "https://github.com/harithdarwish" },
-  { label: "LinkedIn", href: null },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/harith-darwish-236163285/" },
   { label: "Notion", href: profile.notesHref },
 ];
 
