@@ -1,3 +1,9 @@
+import iiumImg from "@/assets/IIUM.jpg";
+import kridentiaImg from "@/assets/Kridentia.jpg";
+import nexagateImg from "@/assets/Nexagate.jpg";
+import profilePhoto from "@/assets/Profile_picture.jpg";
+import smssImg from "@/assets/SMSS.jpg";
+
 export const profile = {
   name: "Harith Darwish",
   role: "IT Protege",
@@ -63,6 +69,7 @@ export const work: TimelineEntry[] = [
   {
     org: "Kridentia Tech Sdn. Bhd.",
     mark: "KT",
+    logoUrl: kridentiaImg,
     place: "Cyberjaya",
     title: "IT Protege",
     period: "June 2026 – Present",
@@ -75,6 +82,7 @@ export const work: TimelineEntry[] = [
   {
     org: "Nexagate Sdn. Bhd.",
     mark: "NX",
+    logoUrl: nexagateImg,
     place: "KL Eco City",
     title: "SOC Trainee",
     period: "Nov 2025 – Apr 2026",
@@ -114,6 +122,7 @@ export const education: TimelineEntry[] = [
   {
     org: "International Islamic University Malaysia",
     mark: "IIUM",
+    logoUrl: iiumImg,
     place: "Gombak",
     title: "B.IT — Specialization in Information Assurance & Security",
     period: "Oct 2020 – Sept 2025",
@@ -125,6 +134,7 @@ export const education: TimelineEntry[] = [
   {
     org: "SMK Sains Selangor",
     mark: "SS",
+    logoUrl: smssImg,
     place: "Cheras",
     title: "Pure Science",
     period: "Jan 2018 – Dec 2019",
@@ -197,5 +207,5 @@ export const projects: Project[] = [
 
 // Set to the CV asset URL once the PDF is provided; null disables the Download CV buttons.
 export const cvUrl: string | null = null;
-// Set to the profile photo asset URL once provided; null shows the placeholder frame.
-export const photoUrl: string | null = null;
+// Profile photo asset shown in the hero; null falls back to the placeholder frame.
+export const photoUrl: string | null = profilePhoto;

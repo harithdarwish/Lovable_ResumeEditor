@@ -18,15 +18,15 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
                   <img
                     src={e.logoUrl}
                     alt={`${e.org} logo`}
-                    width={56}
-                    height={56}
+                    width={64}
+                    height={64}
                     loading="lazy"
-                    className="size-14 shrink-0 rounded-xl border border-border bg-foreground object-contain p-1.5"
+                    className="size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-surface object-contain p-1"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="grid size-14 shrink-0 place-items-center rounded-xl border border-violet/70 bg-violet/25 font-display text-sm font-semibold text-primary-glow"
+                    className="grid size-16 shrink-0 place-items-center rounded-xl border border-violet/70 bg-violet/25 font-display text-sm font-semibold text-primary-glow"
                   >
                     {e.mark}
                   </span>
