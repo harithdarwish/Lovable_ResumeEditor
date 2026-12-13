@@ -1,0 +1,184 @@
+export const profile = {
+  name: "Harith Darwish",
+  role: "IT Protege",
+  company: "Kridentia Tech",
+  location: "Bangi, Selangor",
+  email: "harithdarwish49@gmail.com",
+  phone: "+60 19-279 0284",
+  phoneHref: "tel:+60192790284",
+  notes: "notion.harithwish.com",
+  notesHref: "https://notion.harithwish.com",
+  intro:
+    "IT Protege at Kridentia Tech with a background in Information Assurance & Security (IIUM), SOC operations, infrastructure monitoring, and data/automation workflows based in Selangor, Malaysia.",
+  reference: "Zaid Raman, System Administrator, Kridentia Tech Sdn. Bhd.",
+} as const;
+
+export const navLinks = [
+  { label: "Home", hash: "home" },
+  { label: "About", hash: "about" },
+  { label: "Experience", hash: "experience" },
+  { label: "Projects", hash: "projects" },
+  { label: "Skills", hash: "skills" },
+  { label: "Contact", hash: "contact" },
+] as const;
+
+export const coreTools = [
+  "Linux",
+  "Python",
+  "SQL",
+  "Splunk",
+  "Grafana",
+  "PRTG",
+  "Cisco Meraki",
+  "OSINT",
+] as const;
+
+export const stats = [
+  { value: "3.60", label: "IIUM CGPA (InfoSec)" },
+  { value: "3+", label: "Tech Roles & Internships" },
+  { value: "4+", label: "Security & Ops Projects" },
+  { value: "24/7", label: "Ops & Monitoring Mindset" },
+] as const;
+
+export type TimelineEntry = {
+  org: string;
+  place: string;
+  title: string;
+  period: string;
+  points: string[];
+};
+
+export const work: TimelineEntry[] = [
+  {
+    org: "Kridentia Tech Sdn. Bhd.",
+    place: "Cyberjaya",
+    title: "IT Protege",
+    period: "June 2026 – Present",
+    points: [
+      "Multi-host server health monitoring.",
+      "Resolving backend database transaction errors for continuous NRIC record processing.",
+      "Escalating network incidents to L2, ISP, and FE teams.",
+    ],
+  },
+  {
+    org: "Nexagate Sdn. Bhd.",
+    place: "KL Eco City",
+    title: "SOC Trainee",
+    period: "Nov 2025 – Apr 2026",
+    points: [
+      "IT security documentation for enterprise appliances.",
+      "Log analysis on Splunk Boss of the SOC (BOTS) cyber incident scenarios.",
+      "Threat intelligence analysis.",
+    ],
+  },
+  {
+    org: "Sime Motors Auto Bavaria Retail",
+    place: "Ara Damansara",
+    title: "Digitalisation Intern",
+    period: "Mar 2025 – Sept 2025",
+    points: [
+      "PR/PO procurement support for IT/finance asset management.",
+      "Aftersales dataset cleanup and chart/dashboard reporting.",
+      "Digital form deployment workflows.",
+    ],
+  },
+  {
+    org: "Le Meridien Hotel",
+    place: "Putrajaya",
+    title: "Banquet Part-Time",
+    period: "Oct 2022 – Oct 2024",
+    points: [
+      "Event operations coordination.",
+      "Venue and service station setup.",
+      "F&B service execution.",
+    ],
+  },
+];
+
+export const education: TimelineEntry[] = [
+  {
+    org: "International Islamic University Malaysia",
+    place: "Gombak",
+    title: "B.IT — Specialization in Information Assurance & Security",
+    period: "Oct 2020 – Sept 2025",
+    points: [
+      "Bachelor of Information Technology, Information Assurance & Security — CGPA 3.6.",
+      "Foundation in Engineering & Computer Science — CGPA 3.3.",
+    ],
+  },
+  {
+    org: "SMK Sains Selangor",
+    place: "Cheras",
+    title: "Pure Science",
+    period: "Jan 2018 – Dec 2019",
+    points: ["Results: 4A 4B 1C."],
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "Security & Monitoring",
+    items: ["Splunk", "OSINT", "Grafana", "PRTG", "Cisco Meraki"],
+  },
+  {
+    title: "Systems, Data & Tools",
+    items: ["Linux", "Python", "SQL", "Figma", "Salesforce", "Tableau"],
+  },
+  {
+    title: "Certifications",
+    items: ["CompTIA Security+", "Cisco Cyber Threat"],
+  },
+] as const;
+
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  tools: string[];
+  visual: "report" | "pipeline" | "terminal" | "chart";
+};
+
+export const projects: Project[] = [
+  {
+    id: "sme-threat-awareness",
+    title: "SME Cyber Threat Awareness",
+    category: "Risk & Awareness",
+    summary:
+      "Used SOCRadar and RiskRecon reports to highlight exposure and support early risk mitigation for SMEs.",
+    tools: ["SOCRadar", "RiskRecon"],
+    visual: "report",
+  },
+  {
+    id: "threat-ip-correlation",
+    title: "Threat IP Correlation Pipeline",
+    category: "Threat Intelligence",
+    summary:
+      "Correlated raw IP datasets with GitHub feeds, AbuseIPDB, and VirusTotal APIs to flag malicious inbound traffic.",
+    tools: ["GitHub feeds", "AbuseIPDB", "VirusTotal API"],
+    visual: "pipeline",
+  },
+  {
+    id: "linux-vpn-audit",
+    title: "Linux & VPN Audit Trail Monitoring",
+    category: "Monitoring",
+    summary:
+      "Monitored web server activity across internal hosts and remote VPN clients via Linux audit logs.",
+    tools: ["Linux", "Audit logs", "VPN"],
+    visual: "terminal",
+  },
+  {
+    id: "opendosm-vehicle-trends",
+    title: "OpenDOSM EV, Diesel & Petrol Trends",
+    category: "Data Visualisation",
+    summary:
+      "Visualized vehicle registration trends across Electric, Diesel, and Petrol segments using OpenDOSM datasets.",
+    tools: ["OpenDOSM datasets"],
+    visual: "chart",
+  },
+];
+
+// Set to the CV asset URL once the PDF is provided; null disables the Download CV buttons.
+export const cvUrl: string | null = null;
+// Set to the profile photo asset URL once provided; null shows the placeholder frame.
+export const photoUrl: string | null = null;

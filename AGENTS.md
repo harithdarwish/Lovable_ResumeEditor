@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio copy and links live in `src/lib/portfolio-data.ts`; section components in `src/components/portfolio/` only render it. Why: one place to edit content.
+- The site is dark-only: dark values sit in `:root` of `src/styles.css`, with no `.dark` block. Why: the design has no light theme.
+- The contact form saves to `contact_submissions` through `src/lib/contact.functions.ts` (service-role insert, no anon policies) and then calls `notifyOwner`. Why: visitors must never read submissions.
