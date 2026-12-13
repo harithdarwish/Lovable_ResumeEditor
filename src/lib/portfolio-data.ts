@@ -1,5 +1,7 @@
+import autobavariaImg from "@/assets/Autobavaria.jpg";
 import iiumImg from "@/assets/IIUM.jpg";
 import kridentiaImg from "@/assets/Kridentia.jpg";
+import leMeridienImg from "@/assets/LeMeridien.jpg";
 import nexagateImg from "@/assets/Nexagate.jpg";
 import profilePhoto from "@/assets/Profile_picture.jpg";
 import smssImg from "@/assets/SMSS.jpg";
@@ -95,6 +97,7 @@ export const work: TimelineEntry[] = [
   {
     org: "Sime Motors Auto Bavaria Retail",
     mark: "SM",
+    logoUrl: autobavariaImg,
     place: "Ara Damansara",
     title: "Digitalisation Intern",
     period: "Mar 2025 – Sept 2025",
@@ -107,6 +110,7 @@ export const work: TimelineEntry[] = [
   {
     org: "Le Meridien Hotel",
     mark: "LM",
+    logoUrl: leMeridienImg,
     place: "Putrajaya",
     title: "Banquet Part-Time",
     period: "Oct 2022 – Oct 2024",
