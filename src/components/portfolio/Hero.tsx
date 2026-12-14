@@ -52,7 +52,7 @@ export function Hero() {
             Hi, I'm <span className="text-gradient">Harith Darwish</span>
           </h1>
           <p className="mt-5 text-xl font-medium text-foreground/90 text-balance md:text-2xl">
-            I monitor systems, analyze threats, and build reliable tech.
+            I monitor systems, triaged alerts & escalate complex tickets to L2.
           </p>
           <p className="mt-5 max-w-xl text-muted-foreground">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">

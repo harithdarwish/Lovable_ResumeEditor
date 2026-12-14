@@ -76,9 +76,10 @@ export const work: TimelineEntry[] = [
     title: "IT Protege",
     period: "June 2026 – Present",
     points: [
-      "Multi-host server health monitoring.",
-      "Resolving backend database transaction errors for continuous NRIC record processing.",
-      "Escalating network incidents to L2, ISP, and FE teams.",
+      "Escalated network incidents to L2, ISP, and Field Engineering teams to uphold enterprise network stability and availability.",
+      "Monitored multi-host server health and system performance in accordance with daily operational checklists.",
+      "Resolved database transaction issues to ensure uninterrupted and accurate ingestion of NRIC records.",
+      "Developed a foundation in enterprise network restoration and database transaction workflows for NRIC creation.",
     ],
   },
   {
