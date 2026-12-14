@@ -90,9 +90,10 @@ export const work: TimelineEntry[] = [
     title: "SOC Trainee",
     period: "Nov 2025 – Apr 2026",
     points: [
-      "IT security documentation for enterprise appliances.",
-      "Log analysis on Splunk Boss of the SOC (BOTS) cyber incident scenarios.",
-      "Threat intelligence analysis.",
+      "Prepared documentation on potential threats affecting client web applications from WAF and assisted on alert triage to Tier 2 analysts.",
+      "Practiced cyber threats investigation using simple SPL use case for Splunk BOTS datasets, identifying attack timeline through MITRE ATT&CK techniques (TTPs) and investigate key indicators of compromise (IOCs).",
+      "Assisted Cyber Threat Intelligence (CTI) report for client awareness on recent Cyber threats to ensure third-party risk management best practices.",
+      "Strengthened fundamentals across the core pillars of cybersecurity, Risk Compliance, Manage Security and Offensive Security methodologies to mitigate vulnerabilities within IT asset environments.",
     ],
   },
   {
@@ -103,9 +104,10 @@ export const work: TimelineEntry[] = [
     title: "Digitalisation Intern",
     period: "Mar 2025 – Sept 2025",
     points: [
-      "PR/PO procurement support for IT/finance asset management.",
-      "Aftersales dataset cleanup and chart/dashboard reporting.",
-      "Digital form deployment workflows.",
+      "Supported end-to-end deployment of digital forms for internal stakeholders by translating BRS into approval matrices and coordinating UAT sign-offs to transition forms from Staging to Production.",
+      "Coordinated IT asset renewals by streamlining financial documentation, ensuring all CAPEX, OPEX, PR, and PO requirements met Finance Department standards.",
+      "Cleaned and visualised legacy system datasets to streamline after-sales operations, improving overall process efficiency and the customer experience.",
+      "Gained an understanding of the automotive sales lifecycle and the digital tools required for enterprise-level operations.",
     ],
   },
   {
@@ -116,9 +118,10 @@ export const work: TimelineEntry[] = [
     title: "Banquet Part-Time",
     period: "Oct 2022 – Oct 2024",
     points: [
-      "Event operations coordination.",
-      "Venue and service station setup.",
-      "F&B service execution.",
+      "Managed the setup for diverse events, including table settings, decorations and service stations according to hotel standards.",
+      "Served food and beverages during weddings, conferences, and private functions following the scheduled food flow and service sequence.",
+      "Worked collaboratively with the kitchen and service staff to ensure smooth event operations and timely service delivery.",
+      "Gained insight into banquet operations by managing the full event cycle, from stage and food setup through to the final turnover.",
     ],
   },
 ];
@@ -129,10 +132,10 @@ export const education: TimelineEntry[] = [
     mark: "IIUM",
     logoUrl: iiumImg,
     place: "Gombak",
-    title: "B.IT — Specialization in Information Assurance & Security",
+    title: "BIT — Specialization in Information Assurance & Security",
     period: "Oct 2020 – Sept 2025",
     points: [
-      "Bachelor of Information Technology, Information Assurance & Security — CGPA 3.6.",
+      "Bachelor of Information Technology (Information Assurance & Security) — CGPA 3.6.",
       "Foundation in Engineering & Computer Science — CGPA 3.3.",
     ],
   },
@@ -143,7 +146,7 @@ export const education: TimelineEntry[] = [
     place: "Cheras",
     title: "Pure Science",
     period: "Jan 2018 – Dec 2019",
-    points: ["Results: 4A 4B 1C."],
+    points: ["SPM: 4A 4B 1C."],
   },
 ];
 
