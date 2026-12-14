@@ -31,7 +31,7 @@ const toolIcons: Record<string, LucideIcon> = {
 
 const profileLines: [string, string][] = [
   ["role", "IT Protege"],
-  ["focus", "Cybersecurity & Infrastructure"],
+  ["focus", "IT Support & Helpdesk"],
   ["location", "Selangor, MY"],
   ["status", "Open to Opportunities"],
 ];
@@ -46,7 +46,7 @@ export function Hero() {
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-violet/70 bg-violet/25 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-primary-glow">
             <span className="size-1.5 rounded-full bg-success" />
-            IT PROTEGE &amp; CYBERSECURITY / INFRASTRUCTURE
+            IT PROTEGE &middot; IT SUPPORT &amp; HELPDESK
           </span>
           <h1 className="mt-6 text-4xl font-bold text-balance sm:text-5xl md:text-6xl">
             Hi, I'm <span className="text-gradient">Harith Darwish</span>

@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Harith Darwish — IT Operations & Cybersecurity" },
+      { title: "Harith Darwish — IT Operations & IT Support" },
       {
         name: "description",
         content:
           "Portfolio of Harith Darwish, IT Protege in Selangor, Malaysia working across SOC operations, infrastructure monitoring and data workflows.",
       },
       { name: "author", content: "Harith Darwish" },
-      { property: "og:title", content: "Harith Darwish — IT Operations & Cybersecurity" },
+      { property: "og:title", content: "Harith Darwish — IT Operations & IT Support" },
       {
         property: "og:description",
         content:

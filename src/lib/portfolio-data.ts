@@ -49,10 +49,10 @@ export const coreTools = [
 ] as const;
 
 export const stats = [
-  { value: "3.60", label: "IIUM CGPA (InfoSec)" },
-  { value: "3+", label: "Tech Roles & Internships" },
-  { value: "4+", label: "Security & Ops Projects" },
-  { value: "24/7", label: "Ops & Monitoring Mindset" },
+  { value: "IT L1", label: "Passion" },
+  { value: "1+ Yr", label: "Tech Experience" },
+  { value: "4+", label: "Mini Projects" },
+  { value: "24/7", label: "Ops & Monitoring" },
 ] as const;
 
 export type TimelineEntry = {

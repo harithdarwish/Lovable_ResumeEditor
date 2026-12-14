@@ -8,7 +8,7 @@ import { Projects } from "@/components/portfolio/Projects";
 import { SiteHeader } from "@/components/portfolio/SiteHeader";
 import { Skills } from "@/components/portfolio/Skills";
 
-const title = "Harith Darwish — IT Operations & Cybersecurity Portfolio";
+const title = "Harith Darwish — IT Operations & IT Support Portfolio";
 const description =
   "Harith Darwish monitors systems, analyzes threats and builds reliable tech. Experience, projects, skills and contact details.";
 
