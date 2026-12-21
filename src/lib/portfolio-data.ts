@@ -5,7 +5,7 @@ import kridentiaImg from "@/assets/Kridentia.jpg";
 import leMeridienImg from "@/assets/LeMeridien.jpg";
 import nexagateImg from "@/assets/Nexagate.jpg";
 import profilePhoto from "@/assets/Profile_picture.jpg";
-import smssImg from "@/assets/SMSS.jpg";
+import smssImg from "@/assets/SMSS.jpeg";
 
 export const profile = {
   name: "Harith Darwish",
@@ -98,7 +98,7 @@ export const work: TimelineEntry[] = [
     ],
   },
   {
-    org: "Sime Motors Auto Bavaria Retail",
+    org: "SM Auto Bavaria Retail",
     mark: "SM",
     logoUrl: autobavariaImg,
     place: "Ara Damansara",
@@ -145,7 +145,7 @@ export const education: TimelineEntry[] = [
     mark: "SS",
     logoUrl: smssImg,
     place: "Cheras",
-    title: "Pure Science",
+    title: "Upper Form",
     period: "Jan 2018 – Dec 2019",
     points: ["SPM: 4A 4B 1C."],
   },
