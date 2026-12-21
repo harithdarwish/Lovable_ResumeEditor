@@ -27,9 +27,14 @@ export function Section({
   );
 }
 
-export function Tag({ children }: { children: ReactNode }) {
+export function Tag({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-lilac/30 bg-plum/30 px-3 py-1 text-xs font-medium text-lilac">
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full border border-lilac/30 bg-plum/30 px-3 py-1 text-xs font-medium text-lilac",
+        className,
+      )}
+    >
       {children}
     </span>
   );

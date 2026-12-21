@@ -56,7 +56,11 @@ export function Hero() {
           </p>
           <p className="mt-5 max-w-xl text-muted-foreground">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-gradient-primary shadow-glow hover:opacity-90">
+            <Button
+              asChild
+              size="lg"
+              className="bg-gradient-primary shadow-glow transition-all hover:opacity-90 active:scale-[0.98] active:brightness-125"
+            >
               <Link to="/" hash="projects">
                 View Projects <ArrowRight />
               </Link>

@@ -140,7 +140,7 @@ export const education: TimelineEntry[] = [
     ],
   },
   {
-    org: "SMK Sains Selangor",
+    org: "SMS Selangor",
     mark: "SS",
     logoUrl: smssImg,
     place: "Cheras",
@@ -162,6 +162,10 @@ export const skillGroups = [
   {
     title: "Certifications",
     items: ["CompTIA Security+", "Cisco Cyber Threat"],
+    links: {
+      "CompTIA Security+": "https://www.credly.com/badges/9288a39d-e43c-4282-a7c6-feb656998670/public_url",
+      "Cisco Cyber Threat": "https://www.credly.com/badges/b8c172eb-55b1-40b8-b646-85afb48bec2b/public_url",
+    },	
   },
 ] as const;
 
