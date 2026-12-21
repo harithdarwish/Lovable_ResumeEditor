@@ -1,4 +1,5 @@
 import autobavariaImg from "@/assets/Autobavaria.jpg";
+import ecImg from "@/assets/EC.jpeg";
 import iiumImg from "@/assets/IIUM.jpg";
 import kridentiaImg from "@/assets/Kridentia.jpg";
 import leMeridienImg from "@/assets/LeMeridien.jpg";
@@ -147,6 +148,15 @@ export const education: TimelineEntry[] = [
     title: "Pure Science",
     period: "Jan 2018 – Dec 2019",
     points: ["SPM: 4A 4B 1C."],
+  },
+  {
+    org: "MSAB (EC)",
+    mark: "MS",
+    logoUrl: ecImg,
+    place: "Johor Bahru",
+    title: "Lower Form",
+    period: "Jan 2015 – Dec 2017",
+    points: ["PT3: Pass"],
   },
 ];
 
