@@ -168,6 +168,9 @@ export const skillGroups = [
   {
     title: "Systems, Data & Tools",
     items: ["Linux", "Python", "SQL", "Figma", "Salesforce", "Tableau"],
+    links: {
+      Tableau: "https://public.tableau.com/app/profile/harith.darwish/vizzes",
+    },
   },
   {
     title: "Certifications",
