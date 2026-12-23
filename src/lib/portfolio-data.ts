@@ -193,6 +193,7 @@ export type Project = {
   previewImage?: string;
   fullImage?: string;
   href?: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -232,6 +233,7 @@ export const projects: Project[] = [
     tools: ["OpenDOSM datasets"],
     visual: "chart",
     previewImage: myrRateDashboardImg,
+    liveUrl: "https://harithdarwish.github.io/dashboard_ExchangeRates/",
   },
 ];
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -148,10 +148,23 @@ export function Projects() {
                 )}
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 {p.tools.map((t) => (
                   <Tag key={t}>{t}</Tag>
                 ))}
+                {p.liveUrl && (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-transparent px-3 py-1 text-xs text-purple-200 transition hover:border-purple-400/60 hover:bg-purple-500/15"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                  >
+                    <ExternalLink className="size-3" />
+                    View
+                  </a>
+                )}
               </div>
             </div>
           </div>
