@@ -189,6 +189,9 @@ export type Project = {
   summary: string;
   tools: string[];
   visual: "report" | "pipeline" | "terminal" | "chart";
+  previewImage?: string;
+  fullImage?: string;
+  href?: string;
 };
 
 export const projects: Project[] = [

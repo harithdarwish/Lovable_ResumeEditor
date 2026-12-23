@@ -83,8 +83,25 @@ function Visual({ kind }: { kind: Project["visual"] }) {
   );
 }
 
+function ProjectPreview({ project }: { project: Project }) {
+  if (project.previewImage) {
+    return (
+      <div className="h-40 overflow-hidden rounded-xl border border-border bg-surface">
+        <img
+          src={project.previewImage}
+          alt={`${project.title} preview`}
+          className="h-full w-full rounded-lg object-cover"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+  return <Visual kind={project.visual} />;
+}
+
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
+  const fullImage = active ? (active.fullImage ?? active.previewImage) : undefined;
 
   return (
     <Section
@@ -94,20 +111,41 @@ export function Projects() {
     >
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p) => (
-          <button
+          <div
             key={p.id}
-            type="button"
+            role="button"
+            tabIndex={0}
             onClick={() => setActive(p)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActive(p);
+              }
+            }}
             className="group cursor-pointer rounded-2xl border border-border bg-card p-4 text-left transition-all hover:-translate-y-1 hover:border-primary-glow/50 hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
           >
-            <Visual kind={p.visual} />
+            <ProjectPreview project={p} />
             <div className="px-2 pt-5 pb-2">
               <p className="font-mono text-[11px] tracking-[0.16em] text-primary-glow uppercase">
                 {p.category}
               </p>
               <h3 className="mt-2 flex items-start justify-between gap-3 text-lg font-semibold">
                 {p.title}
-                <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-glow" />
+                {p.href ? (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${p.title}`}
+                    className="mt-1 shrink-0 text-muted-foreground transition-colors hover:text-primary-glow"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                  >
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                ) : (
+                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-glow" />
+                )}
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -116,15 +154,25 @@ export function Projects() {
                 ))}
               </div>
             </div>
-          </button>
+          </div>
         ))}
       </div>
 
       <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
-        <DialogContent className="max-w-xl border-border bg-card">
+        <DialogContent className="max-w-4xl border-border bg-card">
           {active && (
             <>
-              <Visual kind={active.visual} />
+              {fullImage ? (
+                <div className="overflow-hidden rounded-xl border border-border bg-surface">
+                  <img
+                    src={fullImage}
+                    alt={active.title}
+                    className="max-h-[70vh] w-full object-contain"
+                  />
+                </div>
+              ) : (
+                <Visual kind={active.visual} />
+              )}
               <DialogHeader>
                 <p className="font-mono text-[11px] tracking-[0.16em] text-primary-glow uppercase">
                   {active.category}
