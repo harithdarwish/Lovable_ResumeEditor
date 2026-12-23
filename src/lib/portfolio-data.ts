@@ -3,6 +3,7 @@ import ecImg from "@/assets/EC.jpeg";
 import iiumImg from "@/assets/IIUM.jpg";
 import kridentiaImg from "@/assets/Kridentia.jpg";
 import leMeridienImg from "@/assets/LeMeridien.jpg";
+import myrRateDashboardImg from "@/assets/MYRrateDashboard.png";
 import nexagateImg from "@/assets/Nexagate.jpg";
 import profilePhoto from "@/assets/Profile_picture.jpg";
 import smssImg from "@/assets/SMSS.jpeg";
@@ -223,13 +224,14 @@ export const projects: Project[] = [
     visual: "terminal",
   },
   {
-    id: "opendosm-vehicle-trends",
-    title: "OpenDOSM EV, Diesel & Petrol Trends",
+    id: "opendosm-MYRcurrency-trends",
+    title: "MYR Middle Rates",
     category: "Data Visualisation",
     summary:
-      "Visualized vehicle registration trends across Electric, Diesel, and Petrol segments using OpenDOSM datasets.",
+      "Visualised daily MYR exchange rates from open-source data.",
     tools: ["OpenDOSM datasets"],
     visual: "chart",
+    previewImage: myrRateDashboardImg,
   },
 ];
 
