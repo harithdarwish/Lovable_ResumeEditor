@@ -1,5 +1,6 @@
 import autobavariaImg from "@/assets/Autobavaria.jpg";
 import ecImg from "@/assets/EC.jpeg";
+import grafanaDashboardImg from "@/assets/Grafana.png";
 import iiumImg from "@/assets/IIUM.jpg";
 import kridentiaImg from "@/assets/Kridentia.jpg";
 import leMeridienImg from "@/assets/LeMeridien.jpg";
@@ -189,7 +190,7 @@ export type Project = {
   category: string;
   summary: string;
   tools: string[];
-  visual: "report" | "pipeline" | "terminal" | "chart";
+  visual: "report" | "pipeline" | "terminal" | "chart" | "grafana";
   previewImage?: string;
   fullImage?: string;
   href?: string;
@@ -216,13 +217,15 @@ export const projects: Project[] = [
     visual: "pipeline",
   },
   {
-    id: "linux-vpn-audit",
-    title: "Linux & VPN Audit Trail Monitoring",
-    category: "Monitoring",
+    id: "linux-proxmox-host",
+    title: "Self-Host Monitoring",
+    category: "Host Monitoring",
     summary:
-      "Monitored web server activity across internal hosts and remote VPN clients via Linux audit logs.",
-    tools: ["Linux", "Audit logs", "VPN"],
-    visual: "terminal",
+      "Monitored telemetry and logs across self-hosted nodes and containers.",
+    tools: ["Grafana telemetry"],
+    visual: "grafana",
+    previewImage: grafanaDashboardImg,
+    liveUrl: "https://grafana.harithwish.com",
   },
   {
     id: "opendosm-MYRcurrency-trends",
